@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetRΔWTech - Immersive 3D Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #000;
+        color: #e2e8f0;
+        overflow-x: hidden;
+      }
+      /* The canvas will be fixed in the background */
+      #webgl-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        outline: none;
+      }
+      /* Hide the default scrollbar */
+      body::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        -ms-overflow-style: none; /* IE and Edge */
+        scrollbar-width: none; /* Firefox */
+      }
+      /* The main content will be absolute to scroll over the canvas */
+      #content-container {
+        position: absolute;
+        width: 100%;
+        z-index: 10;
+      }
+      .content-section {
+        /* We will control visibility and position with JS */
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: opacity 0.5s ease-out;
+        will-change: opacity;
+      }
+      .glass-panel {
+        background: rgba(10, 10, 10, 0.75);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+      }
+      .header {
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+      }
+
+      /* Background noise effect */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: transparent
+          url("http://assets.iceable.com/img/noise-transparent.png") repeat 0 0;
+        background-size: 300px 300px;
+        animation: noise-animation 0.3s steps(5) infinite;
+        opacity: 0.05;
+        will-change: transform;
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      @keyframes noise-animation {
+        0% {
+          transform: translate(0, 0);
+        }
+        10% {
+          transform: translate(-2%, -3%);
+        }
+        20% {
+          transform: translate(-4%, 2%);
+        }
+        30% {
+          transform: translate(2%, -4%);
+        }
+        40% {
+          transform: translate(-2%, 5%);
+        }
+        50% {
+          transform: translate(-4%, 2%);
+        }
+        60% {
+          transform: translate(3%, 0);
+        }
+        70% {
+          transform: translate(0, 3%);
+        }
+        80% {
+          transform: translate(-3%, 0);
+        }
+        90% {
+          transform: translate(2%, 2%);
+        }
+        100% {
+          transform: translate(1%, 0);
+        }
+      }
+
+      /* Enhanced card animations for non-hero sections */
+      .glass-panel {
+        background: rgba(10, 10, 10, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 1.5rem;
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        position: relative;
+      }
+
+      /* Active section background */
+      .content-section.active {
+        background: radial-gradient(
+          circle at center,
+          rgba(0, 0, 0, 0.8) 0%,
+          rgba(0, 0, 0, 0.95) 100%
+        );
+      }
+
+      .glass-panel.animate {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      /* Enhanced hover effects for cards */
+      .glass-panel:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4),
+          0 0 30px rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(15, 15, 15, 0.9);
+      }
+
+      /* Glow effect for active cards */
+      .glass-panel.animate::before {
+        content: "";
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(
+          45deg,
+          #00d4ff,
+          #ff00ff,
+          #00ff88,
+          #ff6600,
+          #ffd700
+        );
+        border-radius: 1.6rem;
+        z-index: -1;
+        opacity: 0;
+        animation: glowPulse 3s ease-in-out infinite;
+      }
+
+      @keyframes glowPulse {
+        0%,
+        100% {
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      /* Enhanced stagger animation for grid items */
+      .grid > div {
+        opacity: 0;
+        transform: translateY(30px) rotateX(10deg);
+        transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        filter: blur(5px);
+      }
+
+      .grid > div.animate {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+        filter: blur(0px);
+      }
+
+      /* Enhanced stagger delay for grid items */
+      .grid > div:nth-child(1) {
+        transition-delay: 0.2s;
+      }
+      .grid > div:nth-child(2) {
+        transition-delay: 0.3s;
+      }
+      .grid > div:nth-child(3) {
+        transition-delay: 0.4s;
+      }
+      .grid > div:nth-child(4) {
+        transition-delay: 0.5s;
+      }
+
+      /* Hover effects for grid items */
+      .grid > div:hover {
+        transform: translateY(-5px) scale(1.05);
+        filter: brightness(1.2);
+        transition: all 0.3s ease;
+      }
+
+      /* Enhanced text animation for headings */
+      .glass-panel h2 {
+        opacity: 0;
+        transform: translateY(30px) scale(0.9);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        transition-delay: 0.3s;
+        filter: blur(3px);
+      }
+
+      .glass-panel.animate h2 {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+
+      /* Enhanced button animation */
+      .glass-panel a {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+        transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        transition-delay: 0.6s;
+        filter: blur(3px);
+      }
+
+      .glass-panel.animate a {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0px);
+      }
+
+      /* Enhanced button hover effect */
+      .glass-panel a:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 3D Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="header fixed top-0 left-0 right-0 z-50">
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="#"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' });"
+          class="text-2xl font-bold text-white tracking-wider"
+          >NetRΔWTech</a
+        >
+        <nav id="main-nav" class="hidden md:flex space-x-8">
+          <a
+            href="#about"
+            data-section="1"
+            class="nav-link text-slate-300 hover:text-white transition-colors duration-300"
+            >What We Are</a
+          >
+          <a
+            href="#services"
+            data-section="2"
+            class="nav-link text-slate-300 hover:text-white transition-colors duration-300"
+            >Services</a
+          >
+          <a
+            href="#projects"
+            data-section="3"
+            class="nav-link text-slate-300 hover:text-white transition-colors duration-300"
+            >Projects</a
+          >
+          <a
+            href="#team"
+            data-section="4"
+            class="nav-link text-slate-300 hover:text-white transition-colors duration-300"
+            >Our Experts</a
+          >
+          <a
+            href="#contact"
+            data-section="5"
+            class="nav-link text-slate-300 hover:text-white transition-colors duration-300"
+            >Contact</a
+          >
+        </nav>
+        <button id="mobile-menu-button" class="md:hidden text-white z-50">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+        <a
+          href="#about"
+          data-section="1"
+          class="nav-link block py-2 text-slate-300 hover:text-white"
+          >What We Are</a
+        >
+        <a
+          href="#services"
+          data-section="2"
+          class="nav-link block py-2 text-slate-300 hover:text-white"
+          >Services</a
+        >
+        <a
+          href="#projects"
+          data-section="3"
+          class="nav-link block py-2 text-slate-300 hover:text-white"
+          >Projects</a
+        >
+        <a
+          href="#team"
+          data-section="4"
+          class="nav-link block py-2 text-slate-300 hover:text-white"
+          >Our Experts</a
+        >
+        <a
+          href="#contact"
+          data-section="5"
+          class="nav-link block py-2 text-slate-300 hover:text-white"
+          >Contact</a
+        >
+      </div>
+    </header>
+
+    <!-- This div's height creates the scrollbar -->
+    <div id="content-container">
+      <!-- Hero Section (Section 0) -->
+      <section
+        id="hero"
+        class="content-section container mx-auto px-6 text-center w-full max-w-4xl"
+      >
+        <h1
+          class="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-tight"
+        >
+          Engineering Your Digital Future
+        </h1>
+        <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-300">
+          End-to-end solutions in Cloud, DevOps, Web, and Mobile development to
+          accelerate your vision.
+        </p>
+      </section>
+
+      <!-- What We Are (About) Section (Section 1) -->
+      <section
+        id="about"
+        class="content-section container mx-auto px-6 w-full max-w-4xl"
+      >
+        <div class="glass-panel p-8 md:p-12 text-center">
+          <h2 class="text-3xl font-bold text-white mb-4">What We Are</h2>
+          <div class="space-y-4 text-slate-300 max-w-3xl mx-auto">
+            <p>
+              NetRΔWTech is a collective of passionate engineers, developers,
+              and strategists dedicated to solving complex technical challenges.
+              We partner with startups and enterprises to design, build, and
+              scale robust digital products.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section (Section 2) -->
+      <section
+        id="services"
+        class="content-section container mx-auto px-6 w-full max-w-5xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <h2 class="text-3xl font-bold text-white mb-8 text-center">
+            Our Services
+          </h2>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div>
+              <h3 class="text-xl font-bold text-indigo-400">Cloud & DevOps</h3>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-indigo-400">Web Development</h3>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-indigo-400">
+                Mobile Development
+              </h3>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-indigo-400">QA & Testing</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section (Section 3) -->
+      <section
+        id="projects"
+        class="content-section container mx-auto px-6 w-full max-w-4xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <h2 class="text-3xl font-bold text-white mb-8 text-center">
+            Featured Projects
+          </h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 class="text-xl font-bold text-white">
+                Scalable Fintech Platform
+              </h3>
+              <p class="text-slate-400 mt-2">
+                A secure, cross-platform mobile banking application.
+              </p>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white">
+                Healthcare Data Analytics
+              </h3>
+              <p class="text-slate-400 mt-2">
+                A HIPAA-compliant data analytics dashboard.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Experts (Team) Section (Section 4) -->
+      <section
+        id="team"
+        class="content-section container mx-auto px-6 w-full max-w-5xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <h2 class="text-3xl font-bold text-white mb-8 text-center">
+            Our Experts
+          </h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+            <div>
+              <h3 class="text-lg font-bold text-white">Jane Doe</h3>
+              <p class="text-indigo-400">Lead Cloud Architect</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">John Smith</h3>
+              <p class="text-indigo-400">Principal Mobile Engineer</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Alex Johnson</h3>
+              <p class="text-indigo-400">Senior Full-Stack Developer</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-white">Emily White</h3>
+              <p class="text-indigo-400">Head of QA & Testing</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section (Section 5) -->
+      <section
+        id="contact"
+        class="content-section container mx-auto px-6 w-full max-w-5xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+              Let's Build Something Amazing Together
+            </h2>
+            <p class="max-w-2xl mx-auto text-slate-300 text-lg">
+              Ready to transform your ideas into reality? Get in touch with our
+              team of experts.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12 items-start">
+            <!-- Contact Form -->
+            <div class="space-y-6">
+              <h3 class="text-2xl font-bold text-white mb-6">
+                Send us a message
+              </h3>
+
+              <form class="space-y-4">
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2"
+                      >First Name</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
+                      placeholder="John"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2"
+                      >Last Name</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
+                      placeholder="Doe"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-300 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
+                    placeholder="john@example.com"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-300 mb-2"
+                    >Company</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
+                    placeholder="Your Company"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-300 mb-2"
+                    >Project Type</label
+                  >
+                  <select
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300"
+                  >
+                    <option value="">Select a service</option>
+                    <option value="cloud">Cloud & DevOps</option>
+                    <option value="web">Web Development</option>
+                    <option value="mobile">Mobile Development</option>
+                    <option value="qa">QA & Testing</option>
+                    <option value="consulting">Consulting</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-sm font-medium text-slate-300 mb-2"
+                    >Message</label
+                  >
+                  <textarea
+                    rows="4"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all duration-300 resize-none"
+                    placeholder="Tell us about your project..."
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-indigo-500/25"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="space-y-8">
+              <div>
+                <h3 class="text-2xl font-bold text-white mb-6">Get in touch</h3>
+                <p class="text-slate-300 mb-8">
+                  Ready to start your next project? We'd love to hear from you.
+                  Send us a message and we'll respond as soon as possible.
+                </p>
+              </div>
+
+              <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-indigo-600/20 rounded-lg flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-indigo-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-white">Email</h4>
+                    <a
+                      href="mailto:contact@netraw.tech"
+                      class="text-indigo-400 hover:text-indigo-300 transition-colors duration-300"
+                    >
+                      contact@netraw.tech
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-purple-600/20 rounded-lg flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-purple-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-white">Phone</h4>
+                    <a
+                      href="tel:+1234567890"
+                      class="text-purple-400 hover:text-purple-300 transition-colors duration-300"
+                    >
+                      +1 (234) 567-890
+                    </a>
+                  </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-green-400"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      ></path>
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-white">Location</h4>
+                    <p class="text-green-400">
+                      San Francisco, CA<br />
+                      United States
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-slate-700">
+                <h4 class="text-lg font-semibold text-white mb-4">Follow us</h4>
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-600/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.746-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001 12.017.001z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module">
+      import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js";
+
+      // --- Basic Setup ---
+      const canvas = document.getElementById("webgl-canvas");
+      const scene = new THREE.Scene();
+      const sizes = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+
+      // --- Camera ---
+      const cameraGroup = new THREE.Group();
+      scene.add(cameraGroup);
+      const camera = new THREE.PerspectiveCamera(
+        60, // Better field of view for balanced view
+        sizes.width / sizes.height,
+        1,
+        3000 // Increased far plane for particles
+      );
+      camera.position.z = 15; // Closer to see cards better
+      cameraGroup.add(camera);
+
+      // --- Renderer ---
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+      });
+      renderer.setSize(sizes.width, sizes.height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // --- Particle System Setup ---
+      let mouseX = 0,
+        mouseY = 0;
+      const windowHalfX = sizes.width / 2;
+      const windowHalfY = sizes.height / 2;
+
+      // Create particle geometry
+      const particleCount = 15000; // Reduced for better performance
+      const particleGeometry = new THREE.BufferGeometry();
+      const particlePositions = new Float32Array(particleCount * 3);
+
+      for (let i = 0; i < particleCount; i++) {
+        particlePositions[i * 3] = Math.random() * 2000 - 1000;
+        particlePositions[i * 3 + 1] = Math.random() * 2000 - 1000;
+        particlePositions[i * 3 + 2] = Math.random() * 2000 - 1000;
+      }
+
+      particleGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(particlePositions, 3)
+      );
+
+      // Create multiple particle systems with different colors and sizes
+      const particleParameters = [
+        [[1, 1, 0.5], 5],
+        [[0.95, 1, 0.5], 4],
+        [[0.9, 1, 0.5], 3],
+        [[0.85, 1, 0.5], 2],
+        [[0.8, 1, 0.5], 1],
+      ];
+
+      const particleSystems = [];
+
+      particleParameters.forEach((params, i) => {
+        const [color, size] = params;
+        const material = new THREE.PointsMaterial({
+          size: size,
+          transparent: true,
+          opacity: 0.8,
+        });
+
+        const particles = new THREE.Points(particleGeometry, material);
+        particles.rotation.x = Math.random() * 6;
+        particles.rotation.y = Math.random() * 6;
+        particles.rotation.z = Math.random() * 6;
+
+        scene.add(particles);
+        particleSystems.push({ particles, material, color });
+      });
+
+      // --- Cloud Effect System ---
+      const cloudSettings = {
+        opacity: 0.4,
+        scale: 2.0,
+        speed: 0.02,
+        mouseInfluence: 0.3,
+        windDirection: { x: 0.8, y: 0.2 },
+        windStrength: 0.35,
+        turbulence: 0.05,
+        lightIntensity: 0.6,
+        scattering: 0.4,
+        cloudDetail: 0.5,
+        buoyancy: 1.0,
+        atmosphericFog: 1.0,
+      };
+
+      // Create noise texture for clouds
+      const createNoiseTexture = () => {
+        const size = 128;
+        const data = new Uint8Array(size * size * 4);
+
+        for (let i = 0; i < size * size * 4; i += 4) {
+          const x = (i / 4) % size;
+          const y = Math.floor(i / 4 / size);
+
+          // Simple noise generation
+          let value = Math.random();
+          value = Math.floor(value * 255);
+
+          data[i] = value;
+          data[i + 1] = value;
+          data[i + 2] = value;
+          data[i + 3] = 255;
+        }
+
+        const noiseTexture = new THREE.DataTexture(
+          data,
+          size,
+          size,
+          THREE.RGBAFormat
+        );
+        noiseTexture.wrapS = THREE.RepeatWrapping;
+        noiseTexture.wrapT = THREE.RepeatWrapping;
+        noiseTexture.needsUpdate = true;
+        return noiseTexture;
+      };
+
+      const noiseTexture = createNoiseTexture();
+
+      // Create cloud material
+      const cloudMaterial = new THREE.ShaderMaterial({
+        uniforms: {
+          time: { value: 0 },
+          noiseTexture: { value: noiseTexture },
+          resolution: { value: new THREE.Vector2(sizes.width, sizes.height) },
+          opacity: { value: cloudSettings.opacity },
+          scale: { value: cloudSettings.scale },
+          speed: { value: cloudSettings.speed },
+          windDirection: {
+            value: new THREE.Vector2(
+              cloudSettings.windDirection.x,
+              cloudSettings.windDirection.y
+            ),
+          },
+          windStrength: { value: cloudSettings.windStrength },
+          turbulence: { value: cloudSettings.turbulence },
+          lightIntensity: { value: cloudSettings.lightIntensity },
+          scattering: { value: cloudSettings.scattering },
+          cloudDetail: { value: cloudSettings.cloudDetail },
+          buoyancy: { value: cloudSettings.buoyancy },
+          atmosphericFog: { value: cloudSettings.atmosphericFog },
+          mousePos: { value: new THREE.Vector2(0.5, 0.5) },
+        },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float time;
+          uniform sampler2D noiseTexture;
+          uniform vec2 resolution;
+          uniform float opacity;
+          uniform float scale;
+          uniform float speed;
+          uniform vec2 windDirection;
+          uniform float windStrength;
+          uniform float turbulence;
+          uniform float lightIntensity;
+          uniform float scattering;
+          uniform float cloudDetail;
+          uniform float buoyancy;
+          uniform float atmosphericFog;
+          uniform vec2 mousePos;
+          
+          varying vec2 vUv;
+          
+          float random(vec2 st) {
+            return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
+          }
+          
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            f = f * f * (3.0 - 2.0 * f);
+            
+            float a = random(i);
+            float b = random(i + vec2(1.0, 0.0));
+            float c = random(i + vec2(0.0, 1.0));
+            float d = random(i + vec2(1.0, 1.0));
+            
+            return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+          }
+          
+          float fbm(vec2 p) {
+            float sum = 0.0;
+            float amp = 1.0;
+            float freq = 1.0;
+            
+            for(int i = 0; i < 4; i++) {
+              sum += amp * noise(p * freq);
+              freq *= 2.0;
+              amp *= 0.5;
+            }
+            
+            return sum;
+          }
+          
+          void main() {
+            vec2 uv = vUv;
+            float aspect = resolution.x / resolution.y;
+            uv.x *= aspect;
+            
+            // Add wind animation
+            vec2 windOffset = windDirection * time * speed * windStrength;
+            vec2 noiseCoord = uv * scale + windOffset;
+            
+            // Add turbulence
+            vec2 turbulenceOffset = vec2(
+              sin(noiseCoord.y * 2.0 + time * 0.5),
+              cos(noiseCoord.x * 2.0 + time * 0.7)
+            ) * turbulence;
+            noiseCoord += turbulenceOffset;
+            
+            // Add mouse influence
+            float mouseDist = distance(uv, mousePos);
+            float mouseInfluence = smoothstep(0.3, 0.0, mouseDist) * 0.5;
+            noiseCoord += mouseInfluence * 0.1;
+            
+            // Generate cloud noise
+            float noise1 = fbm(noiseCoord);
+            float noise2 = fbm(noiseCoord * 2.0 + vec2(8.3, 2.8));
+            float noise3 = fbm(noiseCoord * 0.7 + vec2(4.1, 7.2) + time * speed * 0.2);
+            
+            float combinedNoise = noise1 * 0.5 + noise2 * 0.3 + noise3 * 0.2;
+            
+            // Create cloud shape
+            float threshold = -0.2;
+            float cloud = smoothstep(threshold, 0.6, combinedNoise);
+            
+            // Add detail
+            float detail = fbm(noiseCoord * 4.0) * 0.2 * cloudDetail;
+            cloud += detail * (1.0 - cloud);
+            
+            // Apply opacity
+            cloud *= opacity;
+            
+            // Create color
+            vec3 baseColor = vec3(0.1, 0.1, 0.15);
+            vec3 smokeColor = vec3(0.9, 0.9, 0.95);
+            vec3 lightColor = vec3(1.0, 1.0, 1.0);
+            
+            vec3 color = mix(baseColor, smokeColor, cloud);
+            
+            // Add lighting
+            float lightEffect = 0.6 + 0.4 * lightIntensity;
+            color *= lightEffect;
+            
+            // Add scattering
+            float scatteringFactor = pow(cloud, 3.0) * 0.3 * scattering;
+            color += scatteringFactor * lightColor;
+            
+            // Add atmospheric fog
+            vec3 fogColor = vec3(0.8, 0.85, 0.9);
+            color = mix(color, fogColor, atmosphericFog * 0.4);
+            
+            gl_FragColor = vec4(color, cloud);
+          }
+        `,
+        transparent: true,
+        blending: THREE.NormalBlending,
+        depthTest: false,
+        depthWrite: false,
+      });
+
+      // Create cloud mesh
+      const cloudGeometry = new THREE.PlaneGeometry(2, 2);
+      const cloudMesh = new THREE.Mesh(cloudGeometry, cloudMaterial);
+      scene.add(cloudMesh);
+
+      // --- Scene Objects & Config ---
+      const objectsDistance = 6; // Increased distance between sections
+      const sectionMeshes = [];
+
+      // Mesh for Section 1: About - Glowing Blue Torus
+      const mesh1 = new THREE.Mesh(
+        new THREE.TorusGeometry(3, 0.8, 16, 60),
+        new THREE.MeshStandardMaterial({
+          color: "#00d4ff",
+          roughness: 0.1,
+          metalness: 0.8,
+          emissive: "#00d4ff",
+          emissiveIntensity: 0.5,
+        })
+      );
+      mesh1.position.x = 8;
+      mesh1.position.z = 5;
+
+      // Mesh for Section 2: Services - Vibrant Purple Octahedron
+      const mesh2 = new THREE.Mesh(
+        new THREE.OctahedronGeometry(3.5, 0),
+        new THREE.MeshStandardMaterial({
+          color: "#ff00ff",
+          roughness: 0.2,
+          metalness: 0.7,
+          emissive: "#ff00ff",
+          emissiveIntensity: 0.6,
+        })
+      );
+      mesh2.position.x = -8;
+      mesh2.position.z = 5;
+
+      // Mesh for Section 3: Projects - Electric Green TorusKnot
+      const mesh3 = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(2.5, 1, 100, 16),
+        new THREE.MeshStandardMaterial({
+          color: "#00ff88",
+          roughness: 0.15,
+          metalness: 0.6,
+          emissive: "#00ff88",
+          emissiveIntensity: 0.7,
+        })
+      );
+      mesh3.position.x = 8;
+      mesh3.position.z = -5;
+
+      // Mesh for Section 4: Team - Fiery Orange Icosahedron
+      const mesh4 = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(4, 0),
+        new THREE.MeshStandardMaterial({
+          color: "#ff6600",
+          roughness: 0.3,
+          metalness: 0.5,
+          emissive: "#ff6600",
+          emissiveIntensity: 0.5,
+        })
+      );
+      mesh4.position.x = -8;
+      mesh4.position.z = -5;
+
+      // Mesh for Section 5: Contact - Golden Cube
+      const mesh5 = new THREE.Mesh(
+        new THREE.BoxGeometry(4.5, 4.5, 4.5),
+        new THREE.MeshStandardMaterial({
+          color: "#ffd700",
+          roughness: 0.2,
+          metalness: 0.8,
+          emissive: "#ffd700",
+          emissiveIntensity: 0.6,
+        })
+      );
+      mesh5.position.x = 0;
+      mesh5.position.z = 0;
+
+      scene.add(mesh1, mesh2, mesh3, mesh4, mesh5);
+      sectionMeshes.push(mesh1, mesh2, mesh3, mesh4, mesh5);
+
+      // --- Enhanced Lights ---
+      const directionalLight = new THREE.DirectionalLight("#ffffff", 1.5);
+      directionalLight.position.set(2, 2, 2);
+      scene.add(directionalLight);
+
+      const ambientLight = new THREE.AmbientLight("#404040", 0.3);
+      scene.add(ambientLight);
+
+      // Add colored point lights for more dynamic lighting
+      const blueLight = new THREE.PointLight("#00d4ff", 3, 20);
+      blueLight.position.set(8, 0, 5);
+      scene.add(blueLight);
+
+      const purpleLight = new THREE.PointLight("#ff00ff", 3, 20);
+      purpleLight.position.set(-8, 0, 5);
+      scene.add(purpleLight);
+
+      const greenLight = new THREE.PointLight("#00ff88", 3, 20);
+      greenLight.position.set(8, 0, -5);
+      scene.add(greenLight);
+
+      const orangeLight = new THREE.PointLight("#ff6600", 3, 20);
+      orangeLight.position.set(-8, 0, -5);
+      scene.add(orangeLight);
+
+      const goldLight = new THREE.PointLight("#ffd700", 3, 20);
+      goldLight.position.set(0, 0, 0);
+      scene.add(goldLight);
+
+      // --- Scroll Logic ---
+      let scrollY = window.scrollY;
+      const sections = document.querySelectorAll(".content-section");
+      const contentContainer = document.getElementById("content-container");
+      contentContainer.style.height = `${sections.length * 100}vh`;
+
+      window.addEventListener("scroll", () => {
+        scrollY = window.scrollY;
+      });
+
+      // --- Parallax (Mouse move) ---
+      const cursor = { x: 0, y: 0 };
+      window.addEventListener("mousemove", (event) => {
+        cursor.x = event.clientX / sizes.width - 0.5;
+        cursor.y = event.clientY / sizes.height - 0.5;
+
+        // Update mouse position for particle system
+        mouseX = event.clientX - windowHalfX;
+        mouseY = event.clientY - windowHalfY;
+      });
+
+      // Touch events for mobile
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          mouseX = e.touches[0].pageX - windowHalfX;
+          mouseY = e.touches[0].pageY - windowHalfY;
+        }
+      });
+
+      window.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 1) {
+          mouseX = e.touches[0].pageX - windowHalfX;
+          mouseY = e.touches[0].pageY - windowHalfY;
+        }
+      });
+
+      // --- Animation Loop ---
+      const clock = new THREE.Clock();
+      let previousTime = 0;
+
+      const tick = () => {
+        const elapsedTime = clock.getElapsedTime();
+        const deltaTime = elapsedTime - previousTime;
+        previousTime = elapsedTime;
+
+        // Animate camera based on scroll
+        camera.position.y = (-scrollY / sizes.height) * objectsDistance;
+
+        // Animate camera parallax with particle system integration
+        const parallaxX = cursor.x * 0.5;
+        const parallaxY = -cursor.y * 0.5;
+        cameraGroup.position.x +=
+          (parallaxX - cameraGroup.position.x) * 5 * deltaTime;
+        cameraGroup.position.y +=
+          (parallaxY - cameraGroup.position.y) * 5 * deltaTime;
+
+        // Particle system camera movement
+        camera.position.x += (mouseX - camera.position.x) * 0.05;
+        camera.position.y += (-mouseY - camera.position.y) * 0.05;
+        camera.lookAt(scene.position);
+
+        // Animate meshes and sync HTML content
+        const scrollRatio = scrollY / sizes.height;
+
+        sectionMeshes.forEach((mesh, index) => {
+          const meshBaseY = -objectsDistance * (index + 1);
+          const distance = scrollRatio - (index + 1);
+          const visibility = Math.max(0, 1 - Math.abs(distance));
+
+          // Animate 3D mesh with enhanced effects
+          if (visibility > 0.01) {
+            mesh.visible = true;
+
+            const offset = (1 - visibility) * 4; // Increased offset for better separation
+            const targetY = meshBaseY + offset;
+
+            // Smoothly interpolate the mesh's position for the drop/rise effect
+            mesh.position.y += (targetY - mesh.position.y) * 6 * deltaTime;
+
+            // Enhanced scale effect with dramatic scaling
+            const targetScale = visibility * 1.5; // Much larger when in focus
+            mesh.scale.x += (targetScale - mesh.scale.x) * 10 * deltaTime;
+            mesh.scale.y += (targetScale - mesh.scale.y) * 10 * deltaTime;
+            mesh.scale.z += (targetScale - mesh.scale.z) * 10 * deltaTime;
+
+            // Enhanced rotation with different speeds for each axis
+            mesh.rotation.x += deltaTime * 0.3;
+            mesh.rotation.y += deltaTime * 0.4;
+            mesh.rotation.z += deltaTime * 0.2;
+
+            // Add dramatic floating effect
+            mesh.position.y +=
+              Math.sin(elapsedTime * 1.5 + index) * 0.3 * visibility;
+            mesh.position.x +=
+              Math.cos(elapsedTime * 1.2 + index) * 0.2 * visibility;
+
+            // Enhanced pulse emissive intensity for stronger glowing effect
+            if (mesh.material.emissiveIntensity !== undefined) {
+              mesh.material.emissiveIntensity =
+                0.5 + Math.sin(elapsedTime * 2.5 + index) * 0.4;
+            }
+          } else {
+            mesh.visible = false;
+          }
+        });
+
+        // Sync HTML section opacity and trigger animations with better visibility
+        sections.forEach((section, index) => {
+          const distance = scrollRatio - index;
+          const visibility = Math.max(0, 1 - Math.abs(distance));
+
+          // Sharper fade for better section separation
+          const sharpVisibility = visibility > 0.3 ? 1 : 0;
+          section.style.opacity = sharpVisibility;
+
+          // Add scale effect for active section
+          if (sharpVisibility > 0) {
+            section.style.transform = "translate(-50%, -50%) scale(1)";
+            section.style.filter = "blur(0px)";
+          } else {
+            section.style.transform = "translate(-50%, -50%) scale(0.95)";
+            section.style.filter = "blur(2px)";
+          }
+
+          // Trigger animations for non-hero sections
+          if (index > 0 && visibility > 0.5) {
+            const glassPanel = section.querySelector(".glass-panel");
+            const gridItems = section.querySelectorAll(".grid > div");
+
+            if (glassPanel && !glassPanel.classList.contains("animate")) {
+              glassPanel.classList.add("animate");
+            }
+
+            gridItems.forEach((item, itemIndex) => {
+              if (!item.classList.contains("animate")) {
+                setTimeout(() => {
+                  item.classList.add("animate");
+                }, itemIndex * 100);
+              }
+            });
+          } else if (index > 0 && visibility <= 0.5) {
+            // Reset animations when section is not visible
+            const glassPanel = section.querySelector(".glass-panel");
+            const gridItems = section.querySelectorAll(".grid > div");
+
+            if (glassPanel) {
+              glassPanel.classList.remove("animate");
+            }
+
+            gridItems.forEach((item) => {
+              item.classList.remove("animate");
+            });
+          }
+        });
+
+        // Only show 3D background effects in hero section (section 0)
+        const isHeroSection = scrollRatio < 0.5;
+
+        // Animate particle systems only in hero
+        if (isHeroSection) {
+          const time = Date.now() * 0.00005;
+
+          // Rotate particle systems
+          particleSystems.forEach((system, i) => {
+            system.particles.rotation.y = time * (i < 4 ? i + 1 : -(i + 1));
+            system.particles.visible = true;
+          });
+
+          // Animate particle colors
+          particleSystems.forEach((system, i) => {
+            const [h, s, l] = system.color;
+            const hue = ((360 * (h + time)) % 360) / 360;
+            system.material.color.setHSL(hue, s, l);
+          });
+
+          // Animate cloud effect
+          cloudMaterial.uniforms.time.value = elapsedTime;
+          cloudMaterial.uniforms.mousePos.value.set(
+            cursor.x + 0.5,
+            cursor.y + 0.5
+          );
+          cloudMesh.visible = true;
+        } else {
+          // Hide 3D background effects in other sections
+          particleSystems.forEach((system) => {
+            system.particles.visible = false;
+          });
+          cloudMesh.visible = false;
+        }
+
+        renderer.render(scene, camera);
+        window.requestAnimationFrame(tick);
+      };
+
+      tick();
+
+      // --- Resize Listener ---
+      window.addEventListener("resize", () => {
+        sizes.width = window.innerWidth;
+        sizes.height = window.innerHeight;
+        camera.aspect = sizes.width / sizes.height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(sizes.width, sizes.height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        contentContainer.style.height = `${sections.length * 100}vh`;
+
+        // Update cloud effect resolution
+        cloudMaterial.uniforms.resolution.value.set(sizes.width, sizes.height);
+      });
+
+      // --- Navigation Scrolling ---
+      document.querySelectorAll(".nav-link").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const sectionIndex = parseInt(this.getAttribute("data-section"));
+          window.scrollTo({
+            top: sectionIndex * window.innerHeight,
+            behavior: "smooth",
+          });
+          // Close mobile menu on click
+          if (mobileMenu.classList.contains("hidden") === false) {
+            mobileMenu.classList.add("hidden");
+          }
+        });
+      });
+
+      // --- Mobile Menu Toggle ---
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+    </script>
+  </body>
+</html>

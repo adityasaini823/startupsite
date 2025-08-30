@@ -1,0 +1,2071 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetRΔWTech - Professional Development Solutions</title>
+    <meta
+      name="description"
+      content="Professional development services in mobile, web, testing, and DevOps. Transform your digital vision with our expert team."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "service-mobile": "#6366f1",
+              "service-web": "#8b5cf6",
+              "service-testing": "#ec4899",
+              "service-devops": "#10b981",
+              "neutral-text-primary": "#f8fafc",
+              "neutral-text-secondary": "#cbd5e1",
+              "neutral-text-muted": "#64748b",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./src/styles/base.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <link rel="stylesheet" href="./src/styles/animations.css" />
+  </head>
+  <body>
+    <!-- Custom Cursor -->
+    <div id="custom-cursor" class="custom-cursor"></div>
+    <div id="cursor-follower" class="cursor-follower"></div>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-container">
+      <div id="scroll-progress" class="scroll-progress"></div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="floating-action-btn" id="floating-btn">
+      <div class="fab-main">
+        <svg
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+          />
+        </svg>
+      </div>
+      <div class="fab-options">
+        <a href="#contact" class="fab-option" data-tooltip="Get Quote">
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
+            />
+          </svg>
+        </a>
+        <a
+          href="mailto:contact@netrawtech.com"
+          class="fab-option"
+          data-tooltip="Email Us"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+        </a>
+        <a
+          href="#"
+          class="fab-option"
+          data-tooltip="Call Us"
+          onclick="showPhoneNumber()"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Interactive Notification Toast -->
+    <div id="notification-toast" class="notification-toast">
+      <div class="toast-content">
+        <div class="toast-icon">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+            />
+          </svg>
+        </div>
+        <div class="toast-message">
+          <p class="toast-title">Welcome to NetRAWTech!</p>
+          <p class="toast-text">Ready to transform your digital vision?</p>
+        </div>
+        <button class="toast-close" onclick="closeToast()">×</button>
+      </div>
+    </div>
+
+    <!-- 3D Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="glass-nav fixed top-0 left-0 right-0 z-50">
+      <div
+        class="container mx-auto px-6 py-4 flex justify-between items-center"
+      >
+        <a
+          href="#"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' });"
+          class="text-2xl font-bold text-white tracking-wider hover:text-service-mobile transition-colors duration-300"
+        >
+          NetRΔWTech
+        </a>
+        <nav id="main-nav" class="hidden md:flex space-x-8">
+          <a href="#about" data-section="1" class="nav-link">About</a>
+          <a href="#services" data-section="2" class="nav-link">Services</a>
+          <a href="#projects" data-section="3" class="nav-link">Solutions</a>
+          <a href="#team" data-section="4" class="nav-link">Team</a>
+          <a href="#contact" data-section="5" class="nav-link">Contact</a>
+        </nav>
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-white z-50 p-2 hover:text-service-mobile transition-colors duration-300"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+      <div class="flex flex-col space-y-6 mt-16">
+        <a href="#about" data-section="1" class="nav-link text-xl">About</a>
+        <a href="#services" data-section="2" class="nav-link text-xl"
+          >Services</a
+        >
+        <a href="#projects" data-section="3" class="nav-link text-xl"
+          >Solutions</a
+        >
+        <a href="#team" data-section="4" class="nav-link text-xl">Team</a>
+        <a href="#contact" data-section="5" class="nav-link text-xl">Contact</a>
+      </div>
+    </div>
+
+    <!-- This div's height creates the scrollbar -->
+    <div id="content-container">
+      <!-- Hero Section (Section 0) -->
+      <section
+        id="hero"
+        class="content-section container mx-auto px-6 text-center w-full max-w-6xl"
+      >
+        <div class="animate-on-scroll">
+          <!-- Interactive Typing Animation -->
+          <div class="hero-title-container mb-6">
+            <h1
+              class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight"
+            >
+              Engineering Your
+              <span class="typing-text" id="typing-text">Digital Future</span>
+              <span class="typing-cursor">|</span>
+            </h1>
+          </div>
+
+          <p
+            class="mt-4 max-w-3xl mx-auto text-lg text-neutral-text-secondary leading-relaxed"
+          >
+            Fresh perspectives, cutting-edge technology, and passionate
+            dedication to bring your digital vision to life.
+          </p>
+
+          <!-- Interactive Stats Counter -->
+          <div class="hero-stats mt-8 mb-8">
+            <div class="stats-grid">
+              <div class="stat-item" data-target="24">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Hours Response</span>
+              </div>
+              <div class="stat-item" data-target="100">
+                <span class="stat-number">0</span>
+                <span class="stat-label">% Commitment</span>
+              </div>
+              <div class="stat-item" data-target="5">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Tech Experts</span>
+              </div>
+              <div class="stat-item" data-target="0">
+                <span class="stat-number">0</span>
+                <span class="stat-label">Startup Cost</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              class="btn-primary interactive-btn"
+              onclick="startProject()"
+            >
+              <span class="btn-text">Start Your Project</span>
+              <div class="btn-particles"></div>
+            </button>
+            <button class="btn-secondary interactive-btn" onclick="viewWork()">
+              <span class="btn-text">See What We Can Build</span>
+              <svg
+                class="btn-icon w-5 h-5 ml-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M14 5l7 7m0 0l-7 7m7-7H3"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Floating Elements -->
+          <div class="floating-elements">
+            <div class="floating-icon floating-icon-1">💡</div>
+            <div class="floating-icon floating-icon-2">🚀</div>
+            <div class="floating-icon floating-icon-3">⚡</div>
+            <div class="floating-icon floating-icon-4">🎯</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What We Are (About) Section (Section 1) -->
+      <section
+        id="about"
+        class="content-section container mx-auto px-6 w-full max-w-6xl"
+      >
+        <div class="glass-panel p-8 md:p-12 text-center animate-on-scroll">
+          <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">
+            Ready to Build Your Digital Success Story
+          </h2>
+          <div
+            class="space-y-6 text-neutral-text-secondary max-w-3xl mx-auto text-lg leading-relaxed"
+          >
+            <p>
+              NetRΔWTech is a fresh, innovative development team ready to turn
+              your ideas into reality. We bring modern development practices,
+              cutting-edge technologies, and an entrepreneurial mindset to every
+              project we undertake.
+            </p>
+            <p>
+              As your development partner, we're committed to delivering
+              exceptional results while building long-term relationships. We
+              understand the challenges of starting something new and are here
+              to help you succeed with competitive rates and flexible engagement
+              models.
+            </p>
+          </div>
+          <div class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div>
+              <div class="text-2xl font-bold text-service-mobile">Latest</div>
+              <div class="text-sm text-neutral-text-muted">Tech Stack</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-service-web">Agile</div>
+              <div class="text-sm text-neutral-text-muted">Development</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-service-testing">24/7</div>
+              <div class="text-sm text-neutral-text-muted">Support Ready</div>
+            </div>
+            <div>
+              <div class="text-2xl font-bold text-service-devops">MVP</div>
+              <div class="text-sm text-neutral-text-muted">Focused</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section (Section 2) -->
+      <section
+        id="services"
+        class="content-section container mx-auto px-6 w-full max-w-6xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <div class="services-header text-center mb-12">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-white mb-4 animate-on-scroll"
+            >
+              Our Services
+            </h2>
+            <p class="text-neutral-text-secondary mb-6 animate-on-scroll">
+              Choose your technology stack and watch the magic happen
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <!-- Mobile Development -->
+            <div
+              class="service-card-enhanced mobile animate-on-scroll animate-delay-100"
+            >
+              <div class="service-icon-container mb-6">
+                <div class="service-icon text-service-mobile">
+                  <svg
+                    class="w-12 h-12"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 4h10v13H7V4zm0 15h10v1H7v-1z"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-4">
+                Mobile Development
+              </h3>
+              <p
+                class="text-neutral-text-secondary text-base mb-6 leading-relaxed"
+              >
+                Native iOS & Android apps plus cross-platform solutions for
+                maximum reach and performance.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-tag-mobile">React Native</span>
+                <span class="tech-tag-mobile">Flutter</span>
+                <span class="tech-tag-mobile">Swift</span>
+                <span class="tech-tag-mobile">Kotlin</span>
+              </div>
+              <!-- <div class="service-metric">
+                <span
+                  class="metric-number text-service-mobile text-lg font-bold"
+                  >iOS/Android</span
+                >
+                <span class="metric-label">Ready to Deploy</span>
+              </div> -->
+            </div>
+
+            <!-- Web Development -->
+            <div
+              class="service-card-enhanced web animate-on-scroll animate-delay-200"
+            >
+              <div class="service-icon-container mb-6">
+                <div class="service-icon text-service-web">
+                  <svg
+                    class="w-12 h-12"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 6h16v10H4V6zm2 2v2h2V8H6zm4 0v2h8V8h-8z"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-4">
+                Web Development
+              </h3>
+              <p
+                class="text-neutral-text-secondary text-base mb-6 leading-relaxed"
+              >
+                High-performance web applications and progressive web apps for
+                modern businesses and startups.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-tag-web">React</span>
+                <span class="tech-tag-web">Vue.js</span>
+                <span class="tech-tag-web">Node.js</span>
+                <span class="tech-tag-web">TypeScript</span>
+              </div>
+              <!-- <div class="service-metric">
+                <span class="metric-number text-service-web text-lg font-bold"
+                  >Full Stack</span
+                >
+                <span class="metric-label">Expertise</span>
+              </div> -->
+            </div>
+
+            <!-- QA & Testing -->
+            <div
+              class="service-card-enhanced testing animate-on-scroll animate-delay-300"
+            >
+              <div class="service-icon-container mb-6">
+                <div class="service-icon text-service-testing">
+                  <svg
+                    class="w-12 h-12"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14l-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-9 9z"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-4">QA & Testing</h3>
+              <p
+                class="text-neutral-text-secondary text-base mb-6 leading-relaxed"
+              >
+                Comprehensive testing strategies ensuring flawless software
+                delivery and rock-solid reliability.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-tag-testing">Selenium</span>
+                <span class="tech-tag-testing">Jest</span>
+                <span class="tech-tag-testing">Cypress</span>
+                <span class="tech-tag-testing">Playwright</span>
+              </div>
+              <!-- <div class="service-metric">
+                <span
+                  class="metric-number text-service-testing text-lg font-bold"
+                  >Quality</span
+                >
+                <span class="metric-label">Guaranteed</span>
+              </div> -->
+            </div>
+
+            <!-- DevOps & Cloud -->
+            <div
+              class="service-card-enhanced devops animate-on-scroll animate-delay-400"
+            >
+              <div class="service-icon-container mb-6">
+                <div class="service-icon text-service-devops">
+                  <svg
+                    class="w-12 h-12"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <h3 class="text-2xl font-bold text-white mb-4">DevOps & Cloud</h3>
+              <p
+                class="text-neutral-text-secondary text-base mb-6 leading-relaxed"
+              >
+                Scalable cloud infrastructure and automated deployment pipelines
+                for reliable, modern operations.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="tech-tag-devops">AWS</span>
+                <span class="tech-tag-devops">Docker</span>
+                <span class="tech-tag-devops">Kubernetes</span>
+                <span class="tech-tag-devops">Terraform</span>
+              </div>
+              <!-- <div class="service-metric">
+                <span
+                  class="metric-number text-service-devops text-lg font-bold"
+                  >Cloud</span
+                >
+                <span class="metric-label">Native</span>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section (Section 3) -->
+      <section
+        id="projects"
+        class="content-section container mx-auto px-6 w-full max-w-6xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <div class="text-center mb-16">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-white mb-6 animate-on-scroll"
+            >
+              What We Can Build for You
+            </h2>
+            <p
+              class="text-neutral-text-secondary text-lg max-w-3xl mx-auto animate-on-scroll"
+            >
+              From concept to deployment, we create powerful digital solutions
+              tailored to your business needs. Here are some examples of what we
+              can develop together.
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            <!-- FinTech Solution -->
+            <div class="solution-card animate-on-scroll animate-delay-100">
+              <div class="solution-header">
+                <div
+                  class="solution-icon bg-gradient-to-br from-service-mobile to-service-web"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM4 6h16v2H4V6zm0 4h16v8H4v-8zm2 2v2h2v-2H6zm4 0v2h6v-2h-6z"
+                    />
+                  </svg>
+                </div>
+                <div class="solution-category">
+                  <span class="category-badge fintech">FinTech</span>
+                </div>
+              </div>
+
+              <div class="solution-content">
+                <h3 class="solution-title">Financial & Banking Solutions</h3>
+                <p class="solution-description">
+                  Secure mobile banking apps, payment gateways, cryptocurrency
+                  platforms, and financial dashboards with bank-grade security
+                  and real-time processing.
+                </p>
+
+                <div class="solution-features">
+                  <div class="feature-item">
+                    <span class="feature-icon">🔐</span>
+                    <span>Biometric Authentication</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">⚡</span>
+                    <span>Real-time Transactions</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">🛡️</span>
+                    <span>Fraud Detection</span>
+                  </div>
+                </div>
+
+                <div class="solution-tech">
+                  <span class="tech-badge">React Native</span>
+                  <span class="tech-badge">Node.js</span>
+                  <span class="tech-badge">AWS</span>
+                  <span class="tech-badge">Blockchain</span>
+                </div>
+              </div>
+
+              <!-- <div class="solution-footer">
+                <button class="solution-cta">
+                  <span>Discuss Your Project</span>
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </button>
+              </div> -->
+            </div>
+
+            <!-- E-commerce Solution -->
+            <div class="solution-card animate-on-scroll animate-delay-200">
+              <div class="solution-header">
+                <div
+                  class="solution-icon bg-gradient-to-br from-service-web to-service-mobile"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12L8.1 13h7.45c.75 0 1.41-.41 1.75-1.03L21.7 4H5.21l-.94-2H1zm16 16c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+                    />
+                  </svg>
+                </div>
+                <div class="solution-category">
+                  <span class="category-badge ecommerce">E-commerce</span>
+                </div>
+              </div>
+
+              <div class="solution-content">
+                <h3 class="solution-title">E-commerce & Retail Platforms</h3>
+                <p class="solution-description">
+                  Scalable online stores, marketplace platforms, inventory
+                  management systems, and multi-vendor solutions with AI-powered
+                  recommendations.
+                </p>
+
+                <div class="solution-features">
+                  <div class="feature-item">
+                    <span class="feature-icon">🛒</span>
+                    <span>Multi-vendor Support</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">🤖</span>
+                    <span>AI Recommendations</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">📊</span>
+                    <span>Analytics Dashboard</span>
+                  </div>
+                </div>
+
+                <div class="solution-tech">
+                  <span class="tech-badge">Next.js</span>
+                  <span class="tech-badge">Shopify</span>
+                  <span class="tech-badge">Stripe</span>
+                  <span class="tech-badge">GraphQL</span>
+                </div>
+              </div>
+
+              <!-- <div class="solution-footer">
+                <button class="solution-cta">
+                  <span>Discuss Your Project</span>
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </button>
+              </div> -->
+            </div>
+
+            <!-- SaaS Solution -->
+            <div class="solution-card animate-on-scroll animate-delay-300">
+              <div class="solution-header">
+                <div
+                  class="solution-icon bg-gradient-to-br from-service-testing to-service-devops"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+                    />
+                  </svg>
+                </div>
+                <div class="solution-category">
+                  <span class="category-badge saas">SaaS</span>
+                </div>
+              </div>
+
+              <div class="solution-content">
+                <h3 class="solution-title">SaaS & Business Applications</h3>
+                <p class="solution-description">
+                  Custom business software, CRM systems, project management
+                  tools, and enterprise applications with cloud deployment and
+                  scalability.
+                </p>
+
+                <div class="solution-features">
+                  <div class="feature-item">
+                    <span class="feature-icon">☁️</span>
+                    <span>Cloud-Native</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">📈</span>
+                    <span>Auto-Scaling</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">🔗</span>
+                    <span>API Integration</span>
+                  </div>
+                </div>
+
+                <div class="solution-tech">
+                  <span class="tech-badge">React</span>
+                  <span class="tech-badge">Python</span>
+                  <span class="tech-badge">Docker</span>
+                  <span class="tech-badge">Kubernetes</span>
+                </div>
+              </div>
+
+              <!-- <div class="solution-footer">
+                <button class="solution-cta">
+                  <span>Discuss Your Project</span>
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </button>
+              </div> -->
+            </div>
+
+            <!-- Mobile App Solution -->
+            <div class="solution-card animate-on-scroll animate-delay-400">
+              <div class="solution-header">
+                <div
+                  class="solution-icon bg-gradient-to-br from-service-mobile to-service-testing"
+                >
+                  <svg
+                    class="w-8 h-8 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      d="M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 4h10v13H7V4zm0 15h10v1H7v-1z"
+                    />
+                  </svg>
+                </div>
+                <div class="solution-category">
+                  <span class="category-badge mobile">Mobile Apps</span>
+                </div>
+              </div>
+
+              <div class="solution-content">
+                <h3 class="solution-title">Mobile & Cross-Platform Apps</h3>
+                <p class="solution-description">
+                  Native iOS/Android apps, cross-platform solutions, progressive
+                  web apps, and mobile-first experiences with offline
+                  capabilities.
+                </p>
+
+                <div class="solution-features">
+                  <div class="feature-item">
+                    <span class="feature-icon">📱</span>
+                    <span>Cross-Platform</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">🔄</span>
+                    <span>Offline Sync</span>
+                  </div>
+                  <div class="feature-item">
+                    <span class="feature-icon">🔔</span>
+                    <span>Push Notifications</span>
+                  </div>
+                </div>
+
+                <div class="solution-tech">
+                  <span class="tech-badge">React Native</span>
+                  <span class="tech-badge">Flutter</span>
+                  <span class="tech-badge">Swift</span>
+                  <span class="tech-badge">Kotlin</span>
+                </div>
+              </div>
+
+              <!-- <div class="solution-footer">
+                <button class="solution-cta">
+                  <span>Discuss Your Project</span>
+                  <svg
+                    class="w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17 8l4 4m0 0l-4 4m4-4H3"
+                    />
+                  </svg>
+                </button>
+              </div> -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Experts (Team) Section (Section 4) -->
+      <!-- <section
+        id="team"
+        class="content-section container mx-auto px-6 w-full max-w-6xl"
+      >
+        <div class="glass-panel p-8 md:p-12">
+          <div class="text-center mb-16">
+            <h2
+              class="text-3xl md:text-4xl font-bold text-white mb-6 animate-on-scroll"
+            >
+              Meet Our Passionate Team
+            </h2>
+            <p
+              class="text-neutral-text-secondary text-lg max-w-3xl mx-auto animate-on-scroll"
+            >
+              A dedicated group of developers, designers, and tech enthusiasts
+              ready to bring your vision to life with cutting-edge technologies
+              and innovative solutions.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-10 max-w-5xl mx-auto">
+          
+            <div class="team-member-card animate-on-scroll animate-delay-100">
+              <div class="member-avatar">
+                <div
+                  class="avatar-circle bg-gradient-to-br from-service-mobile to-service-web"
+                >
+                  <span class="avatar-initials">AK</span>
+                </div>
+                <div class="availability-badge">
+                  <span class="status-dot"></span>
+                  <span>Available</span>
+                </div>
+              </div>
+
+              <div class="member-info">
+                <h3 class="member-name">Alex Kumar</h3>
+                <p class="member-role">Full-Stack Developer</p>
+                <p class="member-bio">
+                  Passionate about creating seamless user experiences with
+                  modern web technologies and mobile solutions.
+                </p>
+
+                <div class="member-specialties">
+                  <span class="specialty-tag mobile">React Native</span>
+                  <span class="specialty-tag web">Next.js</span>
+                  <span class="specialty-tag mobile">Node.js</span>
+                </div>
+
+                <div class="member-focus">
+                  <div class="focus-item">
+                    <span class="focus-icon">📱</span>
+                    <span>Mobile Apps</span>
+                  </div>
+                  <div class="focus-item">
+                    <span class="focus-icon">🌐</span>
+                    <span>Web Platforms</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="team-member-card animate-on-scroll animate-delay-200">
+              <div class="member-avatar">
+                <div
+                  class="avatar-circle bg-gradient-to-br from-service-testing to-service-devops"
+                >
+                  <span class="avatar-initials">MS</span>
+                </div>
+                <div class="availability-badge">
+                  <span class="status-dot"></span>
+                  <span>Available</span>
+                </div>
+              </div>
+
+              <div class="member-info">
+                <h3 class="member-name">Maya Singh</h3>
+                <p class="member-role">UI/UX Designer</p>
+                <p class="member-bio">
+                  Crafting beautiful, intuitive interfaces that users love.
+                  Focused on accessibility and user-centered design principles.
+                </p>
+
+                <div class="member-specialties">
+                  <span class="specialty-tag testing">Figma</span>
+                  <span class="specialty-tag devops">Prototyping</span>
+                  <span class="specialty-tag testing">User Research</span>
+                </div>
+
+                <div class="member-focus">
+                  <div class="focus-item">
+                    <span class="focus-icon">🎨</span>
+                    <span>UI Design</span>
+                  </div>
+                  <div class="focus-item">
+                    <span class="focus-icon">👥</span>
+                    <span>UX Research</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="team-member-card animate-on-scroll animate-delay-300">
+              <div class="member-avatar">
+                <div
+                  class="avatar-circle bg-gradient-to-br from-service-web to-service-devops"
+                >
+                  <span class="avatar-initials">RP</span>
+                </div>
+                <div class="availability-badge">
+                  <span class="status-dot"></span>
+                  <span>Available</span>
+                </div>
+              </div>
+
+              <div class="member-info">
+                <h3 class="member-name">Raj Patel</h3>
+                <p class="member-role">DevOps Engineer</p>
+                <p class="member-bio">
+                  Ensuring smooth deployments and scalable infrastructure.
+                  Passionate about automation and cloud-native solutions.
+                </p>
+
+                <div class="member-specialties">
+                  <span class="specialty-tag web">AWS</span>
+                  <span class="specialty-tag devops">Docker</span>
+                  <span class="specialty-tag web">Kubernetes</span>
+                </div>
+
+                <div class="member-focus">
+                  <div class="focus-item">
+                    <span class="focus-icon">☁️</span>
+                    <span>Cloud Infrastructure</span>
+                  </div>
+                  <div class="focus-item">
+                    <span class="focus-icon">🚀</span>
+                    <span>CI/CD Pipelines</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section> -->
+
+      <!-- Contact Section (Section 5) -->
+      <section
+        id="contact"
+        class="content-section container mx-auto px-6 w-full max-w-6xl"
+      >
+        <div class="glass-panel p-8 md:p-12 animate-on-scroll">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+              Get In Touch
+            </h2>
+            <p class="max-w-2xl mx-auto text-neutral-text-secondary text-lg">
+              Ready to start your project? We're here to help bring your ideas
+              to life.
+            </p>
+          </div>
+
+          <!-- 2-Column Grid Layout -->
+          <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Contact Information Card -->
+            <div
+              class="bg-slate-800/30 rounded-xl p-8 border border-slate-700/50"
+            >
+              <h3 class="text-2xl font-bold text-white mb-6">
+                Contact Information
+              </h3>
+
+              <div class="space-y-6">
+                <!-- Email -->
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-service-mobile/20 rounded-lg flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-service-mobile"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-white mb-1">Email</h4>
+                    <a
+                      href="mailto:jatinpassi@netrawtech.com"
+                      class="text-service-mobile hover:text-service-mobile/80 transition-colors duration-300"
+                    >
+                      jatinpassi@netrawtech.com
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Location -->
+                <div class="flex items-start space-x-4">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-service-web/20 rounded-lg flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-service-web"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                      ></path>
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-white mb-1">
+                      Location
+                    </h4>
+                    <p class="text-neutral-text-secondary mb-1">
+                      Mohali, Punjab, India
+                    </p>
+                    <p class="text-service-web text-sm font-medium">
+                      🌐 Remotely Available
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Phone -->
+                <!-- <div class="flex items-start space-x-4">
+                  <div
+                    class="flex-shrink-0 w-12 h-12 bg-service-devops/20 rounded-lg flex items-center justify-center"
+                  >
+                    <svg
+                      class="w-6 h-6 text-service-devops"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                      ></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-white mb-1">Phone</h4>
+                    <a
+                      href="tel:+1234567890"
+                      class="text-service-devops hover:text-service-devops/80 transition-colors duration-300"
+                    >
+                      +91 9876543210
+                    </a>
+                  </div>
+                </div> -->
+              </div>
+
+              <!-- Social Links -->
+              <div class="mt-8 pt-6 border-t border-slate-700">
+                <h4 class="text-lg font-semibold text-white mb-4">Follow us</h4>
+                <div class="flex space-x-4">
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-service-mobile/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-service-web/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-service-testing/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="#"
+                    class="w-10 h-10 bg-slate-800/50 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-service-devops/20 transition-all duration-300"
+                  >
+                    <svg
+                      class="w-5 h-5"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Contact Form Card -->
+            <div
+              class="bg-slate-800/30 rounded-xl p-8 border border-slate-700/50"
+            >
+              <h3 class="text-2xl font-bold text-white mb-6">
+                Send us a message
+              </h3>
+
+              <form class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <label
+                      class="block text-sm font-medium text-neutral-text-secondary mb-2"
+                      >First Name *</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-service-mobile focus:ring-2 focus:ring-service-mobile/20 transition-all duration-300"
+                      placeholder="John"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label
+                      class="block text-sm font-medium text-neutral-text-secondary mb-2"
+                      >Last Name *</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-service-mobile focus:ring-2 focus:ring-service-mobile/20 transition-all duration-300"
+                      placeholder="Doe"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    class="block text-sm font-medium text-neutral-text-secondary mb-2"
+                    >Email Address *</label
+                  >
+                  <input
+                    type="email"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-service-mobile focus:ring-2 focus:ring-service-mobile/20 transition-all duration-300"
+                    placeholder="john@example.com"
+                    required
+                  />
+                </div>
+
+                <!-- <div>
+                  <label
+                    class="block text-sm font-medium text-neutral-text-secondary mb-2"
+                    >Company</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-service-mobile focus:ring-2 focus:ring-service-mobile/20 transition-all duration-300"
+                    placeholder="Your Company (Optional)"
+                  />
+                </div> -->
+
+                <div>
+                  <label
+                    class="block text-sm font-medium text-neutral-text-secondary mb-2"
+                    >Subject *</label
+                  >
+                  <input
+                    type="text"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-service-mobile focus:ring-2 focus:ring-service-mobile/20 transition-all duration-300"
+                    placeholder="Project inquiry"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-sm font-medium text-neutral-text-secondary mb-2"
+                    >Message *</label
+                  >
+                  <textarea
+                    rows="5"
+                    class="w-full px-4 py-3 bg-slate-800/50 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:border-service-mobile focus:ring-2 focus:ring-service-mobile/20 transition-all duration-300 resize-none"
+                    placeholder="Tell us about your project, requirements, timeline, and any other details..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-gradient-to-r from-service-mobile to-service-web hover:from-service-mobile/80 hover:to-service-web/80 text-white font-semibold py-4 px-8 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-service-mobile/25"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer Section (Section 6) -->
+      <footer class="content-section container mx-auto px-6 w-full max-w-6xl">
+        <div class="glass-panel p-8 md:p-12">
+          <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <!-- Company Info -->
+            <div class="md:col-span-2">
+              <h3 class="text-2xl font-bold text-white mb-4">NetRΔWTech</h3>
+              <p class="text-neutral-text-secondary mb-4 leading-relaxed">
+                Transforming ideas into digital reality through expert
+                development, innovative solutions, and strategic partnerships.
+                Your success is our mission.
+              </p>
+              <div class="flex space-x-4">
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-service-mobile transition-colors duration-300"
+                >
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-service-web transition-colors duration-300"
+                >
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-service-testing transition-colors duration-300"
+                >
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
+                    />
+                  </svg>
+                </a>
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-service-devops transition-colors duration-300"
+                >
+                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+              <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+              <ul class="space-y-2">
+                <li>
+                  <a
+                    href="#about"
+                    class="text-neutral-text-secondary hover:text-white transition-colors duration-300"
+                    >About Us</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#services"
+                    class="text-neutral-text-secondary hover:text-white transition-colors duration-300"
+                    >Services</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#projects"
+                    class="text-neutral-text-secondary hover:text-white transition-colors duration-300"
+                    >Projects</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#team"
+                    class="text-neutral-text-secondary hover:text-white transition-colors duration-300"
+                    >Our Team</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#contact"
+                    class="text-neutral-text-secondary hover:text-white transition-colors duration-300"
+                    >Contact</a
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <!-- Services -->
+            <div>
+              <h4 class="text-lg font-semibold text-white mb-4">Services</h4>
+              <ul class="space-y-2">
+                <li>
+                  <a
+                    href="#"
+                    class="text-neutral-text-secondary hover:text-service-mobile transition-colors duration-300"
+                    >Mobile Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-neutral-text-secondary hover:text-service-web transition-colors duration-300"
+                    >Web Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-neutral-text-secondary hover:text-service-testing transition-colors duration-300"
+                    >QA & Testing</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-neutral-text-secondary hover:text-service-devops transition-colors duration-300"
+                    >DevOps & Cloud</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#"
+                    class="text-neutral-text-secondary hover:text-white transition-colors duration-300"
+                    >Consulting</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom Footer -->
+          <div
+            class="border-t border-neutral-text-muted border-opacity-20 pt-8"
+          >
+            <div class="flex flex-col md:flex-row justify-between items-center">
+              <div class="text-neutral-text-muted text-sm mb-4 md:mb-0">
+                © 2024 NetRΔWTech. All rights reserved.
+              </div>
+              <div class="flex space-x-6 text-sm">
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-white transition-colors duration-300"
+                  >Privacy Policy</a
+                >
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-white transition-colors duration-300"
+                  >Terms of Service</a
+                >
+                <a
+                  href="#"
+                  class="text-neutral-text-muted hover:text-white transition-colors duration-300"
+                  >Cookie Policy</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      // Interactive UI Functions
+      let cursorX = 0,
+        cursorY = 0;
+      let followerX = 0,
+        followerY = 0;
+
+      // Custom Cursor
+      document.addEventListener("mousemove", (e) => {
+        cursorX = e.clientX;
+        cursorY = e.clientY;
+
+        const cursor = document.getElementById("custom-cursor");
+        const follower = document.getElementById("cursor-follower");
+
+        if (cursor) {
+          cursor.style.left = cursorX + "px";
+          cursor.style.top = cursorY + "px";
+        }
+      });
+
+      // Smooth cursor follower
+      function animateFollower() {
+        followerX += (cursorX - followerX) * 0.1;
+        followerY += (cursorY - followerY) * 0.1;
+
+        const follower = document.getElementById("cursor-follower");
+        if (follower) {
+          follower.style.left = followerX + "px";
+          follower.style.top = followerY + "px";
+        }
+
+        requestAnimationFrame(animateFollower);
+      }
+      animateFollower();
+
+      // Scroll Progress
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        const scrollPercent = (scrollTop / docHeight) * 100;
+
+        const progressBar = document.getElementById("scroll-progress");
+        if (progressBar) {
+          progressBar.style.width = scrollPercent + "%";
+        }
+      }
+
+      window.addEventListener("scroll", updateScrollProgress);
+
+      // Typing Animation
+      function startTypingAnimation() {
+        const texts = [
+          "Digital Future",
+          "Success Story",
+          "Dream Project",
+          "Next Innovation",
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById("typing-text");
+
+        function type() {
+          if (!typingElement) return;
+
+          const currentText = texts[textIndex];
+
+          if (isDeleting) {
+            typingElement.textContent = currentText.substring(0, charIndex - 1);
+            charIndex--;
+          } else {
+            typingElement.textContent = currentText.substring(0, charIndex + 1);
+            charIndex++;
+          }
+
+          let typeSpeed = isDeleting ? 50 : 100;
+
+          if (!isDeleting && charIndex === currentText.length) {
+            typeSpeed = 2000;
+            isDeleting = true;
+          } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            textIndex = (textIndex + 1) % texts.length;
+            typeSpeed = 500;
+          }
+
+          setTimeout(type, typeSpeed);
+        }
+
+        setTimeout(type, 1000);
+      }
+
+      // Counter Animation
+      function animateCounters() {
+        const counters = document.querySelectorAll(".stat-item");
+
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-target"));
+          const numberElement = counter.querySelector(".stat-number");
+          let current = 0;
+          const increment = target / 50;
+
+          const updateCounter = () => {
+            if (current < target) {
+              current += increment;
+              numberElement.textContent = Math.ceil(current);
+              setTimeout(updateCounter, 40);
+            } else {
+              numberElement.textContent = target + (target === 99 ? "%" : "+");
+            }
+          };
+
+          // Start animation when element is in view
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                updateCounter();
+                observer.unobserve(entry.target);
+              }
+            });
+          });
+
+          observer.observe(counter);
+        });
+      }
+
+      // Show notification toast
+      function showWelcomeToast() {
+        setTimeout(() => {
+          const toast = document.getElementById("notification-toast");
+          if (toast) {
+            toast.classList.add("show");
+
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+              toast.classList.remove("show");
+            }, 5000);
+          }
+        }, 2000);
+      }
+
+      // Interactive button functions
+      function startProject() {
+        // Add particle effect
+        const btn = event.target.closest(".btn-primary");
+        createParticleEffect(btn);
+
+        // Scroll to contact
+        setTimeout(() => {
+          document
+            .getElementById("contact")
+            .scrollIntoView({ behavior: "smooth" });
+        }, 500);
+      }
+
+      function viewWork() {
+        document
+          .getElementById("projects")
+          .scrollIntoView({ behavior: "smooth" });
+      }
+
+      function createParticleEffect(element) {
+        const rect = element.getBoundingClientRect();
+        const particles = [];
+
+        for (let i = 0; i < 15; i++) {
+          const particle = document.createElement("div");
+          particle.style.position = "fixed";
+          particle.style.left = rect.left + rect.width / 2 + "px";
+          particle.style.top = rect.top + rect.height / 2 + "px";
+          particle.style.width = "4px";
+          particle.style.height = "4px";
+          particle.style.background = "#6366f1";
+          particle.style.borderRadius = "50%";
+          particle.style.pointerEvents = "none";
+          particle.style.zIndex = "9999";
+
+          document.body.appendChild(particle);
+
+          const angle = (i / 15) * Math.PI * 2;
+          const velocity = 100;
+          const vx = Math.cos(angle) * velocity;
+          const vy = Math.sin(angle) * velocity;
+
+          let x = 0,
+            y = 0;
+          const animate = () => {
+            x += vx * 0.02;
+            y += vy * 0.02;
+
+            particle.style.transform = `translate(${x}px, ${y}px)`;
+            particle.style.opacity = Math.max(0, 1 - Math.abs(x + y) / 200);
+
+            if (Math.abs(x) < 200 && Math.abs(y) < 200) {
+              requestAnimationFrame(animate);
+            } else {
+              document.body.removeChild(particle);
+            }
+          };
+
+          animate();
+        }
+      }
+
+      // Service filter functionality
+      function initServiceFilter() {
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const serviceCards = document.querySelectorAll(
+          ".service-card-enhanced"
+        );
+
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            // Update active button
+            filterBtns.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const filter = btn.getAttribute("data-filter");
+
+            serviceCards.forEach((card) => {
+              if (filter === "all" || card.classList.contains(filter)) {
+                card.style.display = "block";
+                card.style.animation = "fadeInUp 0.5s ease forwards";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+      }
+
+      // Close toast
+      function closeToast() {
+        const toast = document.getElementById("notification-toast");
+        if (!toast) return; // ✅ Prevent errors if element doesn't exist
+
+        toast.classList.remove("show"); // Remove the visible state
+      }
+
+      // Show phone number
+      function showPhoneNumber() {
+        alert(
+          "📞 Call us at: +1 (555) 123-4567\n\nOr email: jatinpassi@netrawtech.com"
+        );
+      }
+
+      // Simple Contact Functions - Direct Email
+      function scheduleCall() {
+        const subject = encodeURIComponent(
+          "Schedule Free Consultation - NetRAWTech"
+        );
+        const body = encodeURIComponent(
+          "Hi NetRAWTech team,\n\nI'd like to schedule a free 30-minute consultation to discuss my project.\n\nBest regards,"
+        );
+        window.open(
+          `mailto:jatinpassi@netrawtech.com?subject=${subject}&body=${body}`
+        );
+      }
+
+      function startChat() {
+        const subject = encodeURIComponent("Quick Question - NetRAWTech");
+        const body = encodeURIComponent(
+          "Hi NetRAWTech team,\n\nI have a question about your services:\n\n\n\nThanks!"
+        );
+        window.open(
+          `mailto:jatinpassi@netrawtech.com?subject=${subject}&body=${body}`
+        );
+      }
+
+      // Simple form submission - Direct Email
+      document.addEventListener("DOMContentLoaded", function () {
+        const contactForm = document.querySelector(".enhanced-contact-form");
+        if (contactForm) {
+          contactForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Get form data
+            const name = this.querySelector('input[name="name"]').value;
+            const email = this.querySelector('input[name="email"]').value;
+            // const company = this.querySelector('input[name="company"]').value;
+            const budget = this.querySelector('select[name="budget"]').value;
+            const description = this.querySelector(
+              'textarea[name="description"]'
+            ).value;
+
+            // Get selected project types
+            const projectTypes = Array.from(
+              this.querySelectorAll('input[name="project-type"]:checked')
+            )
+              .map((cb) => cb.value)
+              .join(", ");
+
+            // Create email
+            const subject = encodeURIComponent(
+              `New Project Inquiry from ${name}`
+            );
+            const body = encodeURIComponent(
+              `Project Inquiry Details:\n\n` +
+                `Name: ${name}\n` +
+                `Email: ${email}\n` +
+                `Company: ${company || "Not specified"}\n` +
+                `Budget: ${budget || "Not specified"}\n` +
+                `Project Types: ${projectTypes || "Not specified"}\n\n` +
+                `Description:\n${description}`
+            );
+
+            // Open email client
+            window.open(
+              `mailto:jatinpassi@netrawtech.com?subject=${subject}&body=${body}`
+            );
+          });
+        }
+      });
+
+      // Fallback to ensure content is visible
+      document.addEventListener("DOMContentLoaded", function () {
+        // Make all sections and content visible immediately
+        const sections = document.querySelectorAll(".content-section");
+        sections.forEach((section) => {
+          section.style.opacity = "1";
+          // Make all child elements visible too
+          const children = section.querySelectorAll("*");
+          children.forEach((child) => {
+            child.style.opacity = "1";
+            child.style.transform = "none";
+          });
+        });
+
+        // Set content container height (add 1 for footer)
+        const contentContainer = document.getElementById("content-container");
+        if (contentContainer) {
+          contentContainer.style.height = `${(sections.length + 1) * 100}vh`;
+        }
+
+        // Force visibility after a short delay
+        setTimeout(() => {
+          const allElements = document.querySelectorAll(
+            ".animate-on-scroll, .glass-panel *, p, h1, h2, h3, h4, h5, h6, span, div"
+          );
+          allElements.forEach((el) => {
+            el.style.opacity = "1";
+            el.style.transform = "none";
+          });
+        }, 100);
+
+        // Initialize interactive features
+        startTypingAnimation();
+        animateCounters();
+        showWelcomeToast();
+        initServiceFilter();
+
+        // Add hover effects to interactive elements
+        document
+          .querySelectorAll(
+            ".service-card-enhanced, .expert-card, .project-card-enhanced"
+          )
+          .forEach((card) => {
+            card.addEventListener("mouseenter", () => {
+              const cursor = document.getElementById("custom-cursor");
+              if (cursor) cursor.style.transform = "scale(1.5)";
+            });
+
+            card.addEventListener("mouseleave", () => {
+              const cursor = document.getElementById("custom-cursor");
+              if (cursor) cursor.style.transform = "scale(1)";
+            });
+          });
+      });
+    </script>
+    <script type="module" src="./src/js/main.js"></script>
+    <script type="module">
+      import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js";
+
+      // --- Basic Setup ---
+      const canvas = document.getElementById("webgl-canvas");
+      const scene = new THREE.Scene();
+      const sizes = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+      };
+
+      // --- Camera ---
+      const cameraGroup = new THREE.Group();
+      scene.add(cameraGroup);
+      const camera = new THREE.PerspectiveCamera(
+        35,
+        sizes.width / sizes.height,
+        0.1,
+        100
+      );
+      camera.position.z = 6;
+      cameraGroup.add(camera);
+
+      // --- Renderer ---
+      const renderer = new THREE.WebGLRenderer({
+        canvas: canvas,
+        alpha: true,
+      });
+      renderer.setSize(sizes.width, sizes.height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      // --- Scene Objects & Config ---
+      const objectsDistance = 4;
+      const sectionMeshes = [];
+
+      // Mesh for Section 1: About
+      const mesh1 = new THREE.Mesh(
+        new THREE.TorusGeometry(1, 0.4, 16, 60),
+        new THREE.MeshStandardMaterial({
+          color: "#6366f1",
+          roughness: 0.2,
+          metalness: 0.5,
+        })
+      );
+      mesh1.position.x = 2;
+
+      // Mesh for Section 2: Services
+      const mesh2 = new THREE.Mesh(
+        new THREE.OctahedronGeometry(1, 0),
+        new THREE.MeshStandardMaterial({
+          color: "#8b5cf6",
+          roughness: 0.3,
+          metalness: 0.5,
+        })
+      );
+      mesh2.position.x = -2;
+
+      // Mesh for Section 3: Projects
+      const mesh3 = new THREE.Mesh(
+        new THREE.TorusKnotGeometry(0.8, 0.35, 100, 16),
+        new THREE.MeshStandardMaterial({
+          color: "#ec4899",
+          roughness: 0.2,
+          metalness: 0.6,
+        })
+      );
+      mesh3.position.x = 2;
+
+      // Mesh for Section 4: Team
+      const mesh4 = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.2, 0),
+        new THREE.MeshStandardMaterial({
+          color: "#10b981",
+          roughness: 0.4,
+          metalness: 0.4,
+        })
+      );
+      mesh4.position.x = -2;
+
+      // Mesh for Section 5: Contact
+      const mesh5 = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 1.5, 1.5),
+        new THREE.MeshStandardMaterial({
+          color: "#f59e0b",
+          roughness: 0.4,
+          metalness: 0.4,
+        })
+      );
+      mesh5.position.x = 2;
+
+      scene.add(mesh1, mesh2, mesh3, mesh4, mesh5);
+      sectionMeshes.push(mesh1, mesh2, mesh3, mesh4, mesh5);
+
+      // --- Particles ---
+      const particlesCount = 500;
+      const positions = new Float32Array(particlesCount * 3);
+      for (let i = 0; i < particlesCount; i++) {
+        positions[i * 3 + 0] = (Math.random() - 0.5) * 10;
+        positions[i * 3 + 1] =
+          objectsDistance * 0.5 - Math.random() * objectsDistance * 6;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+      }
+      const particlesGeometry = new THREE.BufferGeometry();
+      particlesGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(positions, 3)
+      );
+      const particlesMaterial = new THREE.PointsMaterial({
+        color: "#6c7280",
+        sizeAttenuation: true,
+        size: 0.03,
+      });
+      const particles = new THREE.Points(particlesGeometry, particlesMaterial);
+      scene.add(particles);
+
+      // --- Lights ---
+      const directionalLight = new THREE.DirectionalLight("#ffffff", 1);
+      directionalLight.position.set(1, 1, 0);
+      scene.add(directionalLight);
+      const ambientLight = new THREE.AmbientLight("#ffffff", 0.2);
+      scene.add(ambientLight);
+
+      // --- Scroll Logic ---
+      let scrollY = window.scrollY;
+      const sections = document.querySelectorAll(".content-section");
+      const contentContainer = document.getElementById("content-container");
+      contentContainer.style.height = `${(sections.length + 1) * 100}vh`;
+
+      window.addEventListener("scroll", () => {
+        scrollY = window.scrollY;
+      });
+
+      // --- Parallax (Mouse move) ---
+      const cursor = { x: 0, y: 0 };
+      window.addEventListener("mousemove", (event) => {
+        cursor.x = event.clientX / sizes.width - 0.5;
+        cursor.y = event.clientY / sizes.height - 0.5;
+      });
+
+      // --- Animation Loop ---
+      const clock = new THREE.Clock();
+      let previousTime = 0;
+
+      const tick = () => {
+        const elapsedTime = clock.getElapsedTime();
+        const deltaTime = elapsedTime - previousTime;
+        previousTime = elapsedTime;
+
+        // Animate camera based on scroll
+        camera.position.y = (-scrollY / sizes.height) * objectsDistance;
+
+        // Animate camera parallax
+        const parallaxX = cursor.x * 0.5;
+        const parallaxY = -cursor.y * 0.5;
+        cameraGroup.position.x +=
+          (parallaxX - cameraGroup.position.x) * 5 * deltaTime;
+        cameraGroup.position.y +=
+          (parallaxY - cameraGroup.position.y) * 5 * deltaTime;
+
+        // Animate meshes and sync HTML content
+        const scrollRatio = scrollY / sizes.height;
+
+        sectionMeshes.forEach((mesh, index) => {
+          const meshBaseY = -objectsDistance * (index + 1);
+          const distance = scrollRatio - (index + 1);
+          const visibility = Math.max(0, 1 - Math.abs(distance));
+
+          // Animate 3D mesh with a smooth drop/rise effect
+          if (visibility > 0.01) {
+            mesh.visible = true;
+
+            const offset = (1 - visibility) * 3; // Object is offset upwards when not in focus
+            const targetY = meshBaseY + offset;
+
+            // Smoothly interpolate the mesh's position for the drop/rise effect
+            mesh.position.y += (targetY - mesh.position.y) * 5 * deltaTime;
+
+            // Scale the object based on visibility for a zoom in/out effect
+            mesh.scale.set(visibility, visibility, visibility);
+
+            // Standard rotation
+            mesh.rotation.x += deltaTime * 0.1;
+            mesh.rotation.y += deltaTime * 0.12;
+          } else {
+            mesh.visible = false;
+          }
+        });
+
+        // Sync HTML section opacity - keep content visible
+        sections.forEach((section, index) => {
+          const distance = scrollRatio - index;
+          const visibility = Math.max(0.3, 1 - Math.abs(distance * 0.5)); // Ensure minimum visibility
+          section.style.opacity = Math.max(0.8, visibility); // Keep content mostly visible
+        });
+
+        renderer.render(scene, camera);
+        window.requestAnimationFrame(tick);
+      };
+
+      tick();
+
+      // --- Resize Listener ---
+      window.addEventListener("resize", () => {
+        sizes.width = window.innerWidth;
+        sizes.height = window.innerHeight;
+        camera.aspect = sizes.width / sizes.height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(sizes.width, sizes.height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        contentContainer.style.height = `${(sections.length + 1) * 100}vh`;
+      });
+
+      // --- Navigation Scrolling ---
+      document.querySelectorAll(".nav-link").forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const sectionIndex = parseInt(this.getAttribute("data-section"));
+          window.scrollTo({
+            top: sectionIndex * window.innerHeight,
+            behavior: "smooth",
+          });
+          // Close mobile menu on click
+          const mobileMenu = document.getElementById("mobile-menu");
+          const mobileMenuOverlay = document.getElementById(
+            "mobile-menu-overlay"
+          );
+          if (mobileMenu && mobileMenu.classList.contains("open")) {
+            mobileMenu.classList.remove("open");
+            mobileMenuOverlay.classList.remove("open");
+            document.body.style.overflow = "";
+          }
+        });
+      });
+
+      // --- Mobile Menu Toggle ---
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
+
+      if (mobileMenuButton && mobileMenu) {
+        mobileMenuButton.addEventListener("click", () => {
+          const isOpen = mobileMenu.classList.contains("open");
+          if (isOpen) {
+            mobileMenu.classList.remove("open");
+            mobileMenuOverlay.classList.remove("open");
+            document.body.style.overflow = "";
+          } else {
+            mobileMenu.classList.add("open");
+            mobileMenuOverlay.classList.add("open");
+            document.body.style.overflow = "hidden";
+          }
+        });
+
+        // Close menu when clicking overlay
+        mobileMenuOverlay.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          mobileMenuOverlay.classList.remove("open");
+          document.body.style.overflow = "";
+        });
+      }
+    </script>
+  </body>
+</html>
